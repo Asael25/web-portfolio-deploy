@@ -1,6 +1,7 @@
 ---
 // src/pages/galeri.astro - Halaman Galeri Dokumentasi Lengkap
 import '../styles/global.css';
+import SkyFX from '../components/SkyFX.astro';
 import 'lenis/dist/lenis.css';
 import Navbar from '../components/Navbar.astro';
 import Footer from '../components/Footer.astro';
@@ -111,6 +112,7 @@ const allGalleryItems = [
     <meta name="description" content="Arsip visual lengkap rekam jejak akademik, prestasi kejuaraan inovasi hardware dan pitching internasional, hingga pengalaman kerja magang Surya Asael, S.Kom." />
   </head>
   <body>
+    <SkyFX />
     <Navbar />
 
     <main class="gallery-page">
@@ -273,25 +275,27 @@ const allGalleryItems = [
       }
 
       .filter-btn {
-        background: transparent;
+        background: rgba(255, 255, 255, 0.05);
         border: 1px solid var(--border-light);
-        padding: 8px 16px;
+        padding: 8px 18px;
         font-size: 0.78rem;
         color: var(--text-secondary);
-        border-radius: var(--radius-sm);
+        border-radius: var(--radius-full);
         cursor: pointer;
         transition: var(--transition);
       }
 
       .filter-btn:hover {
-        border-color: var(--border-strong);
-        color: var(--text-primary);
+        border-color: var(--accent-cyan);
+        color: #ffffff;
+        background: rgba(56, 189, 248, 0.1);
       }
 
       .filter-btn.active {
-        background: var(--btn-primary-bg);
-        color: var(--btn-primary-text);
-        border-color: var(--btn-primary-bg);
+        background: #ffffff;
+        color: #07090e;
+        border-color: #ffffff;
+        box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
       }
 
       /* Gallery Grid */
@@ -315,13 +319,16 @@ const allGalleryItems = [
 
       .photo-wrapper {
         position: relative;
-        border-radius: var(--radius-sm);
+        border-radius: 24px;
         overflow: hidden;
-        border: 1px solid var(--border-light);
-        background: var(--bg-secondary);
-        transition: var(--transition);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: rgba(13, 18, 28, 0.85);
+        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1),
+                    border-color 0.4s ease,
+                    box-shadow 0.4s ease;
         cursor: zoom-in;
         width: 100%;
+        box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.6);
       }
 
       .aspect-portrait {
@@ -342,7 +349,7 @@ const allGalleryItems = [
         object-fit: cover;
         object-position: center center;
         display: block;
-        transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
       }
 
       .aspect-poster .gallery-img {
@@ -351,12 +358,13 @@ const allGalleryItems = [
       }
 
       .photo-wrapper:hover {
-        border-color: var(--border-strong);
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08);
+        border-color: rgba(56, 189, 248, 0.5);
+        box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.8), 0 0 30px -5px rgba(56, 189, 248, 0.2);
+        transform: translateY(-4px);
       }
 
       .photo-wrapper:hover .gallery-img {
-        transform: scale(1.03);
+        transform: scale(1.05);
       }
 
       .photo-overlay {
@@ -364,13 +372,13 @@ const allGalleryItems = [
         bottom: 0;
         left: 0;
         width: 100%;
-        padding: 12px 14px;
-        background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0) 100%);
+        padding: 14px 18px;
+        background: linear-gradient(to top, rgba(7, 9, 14, 0.95) 0%, rgba(7, 9, 14, 0.4) 65%, transparent 100%);
         display: flex;
         justify-content: space-between;
         align-items: flex-end;
         color: #ffffff;
-        font-size: 0.7rem;
+        font-size: 0.72rem;
         pointer-events: none;
         z-index: 2;
       }

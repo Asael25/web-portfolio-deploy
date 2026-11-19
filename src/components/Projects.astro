@@ -244,6 +244,8 @@ const projects = [
   .projects-section {
     padding: 90px 0;
     border-bottom: 1px solid var(--border-light);
+    position: relative;
+    z-index: 2;
   }
 
   .section-header {
@@ -252,59 +254,66 @@ const projects = [
 
   .filter-tabs {
     display: flex;
-    gap: 8px;
+    gap: 10px;
     margin-top: 28px;
     flex-wrap: wrap;
   }
 
   .filter-btn {
-    background: transparent;
+    background: rgba(255, 255, 255, 0.05);
     border: 1px solid var(--border-light);
     color: var(--text-secondary);
-    padding: 6px 14px;
-    border-radius: var(--radius-sm);
-    font-size: 0.74rem;
+    padding: 8px 18px;
+    border-radius: var(--radius-full);
+    font-size: 0.76rem;
     font-weight: 600;
     cursor: pointer;
     transition: var(--transition);
   }
 
   .filter-btn:hover {
-    color: var(--text-primary);
-    border-color: var(--border-strong);
+    color: #ffffff;
+    border-color: var(--accent-cyan);
+    background: rgba(56, 189, 248, 0.1);
   }
 
   .filter-btn.active {
-    background: var(--btn-primary-bg);
-    color: var(--btn-primary-text);
-    border-color: var(--btn-primary-bg);
+    background: #ffffff;
+    color: #07090e;
+    border-color: #ffffff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.25);
   }
 
   .projects-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-    gap: 28px;
+    gap: 30px;
   }
 
   .project-card {
-    background: var(--bg-card);
+    background: rgba(13, 18, 28, 0.75);
     border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-lg);
     overflow: hidden;
     transition: var(--transition);
     display: flex;
     flex-direction: column;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
   }
 
   .project-card:hover {
-    border-color: var(--border-strong);
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 25px 50px -10px rgba(0, 0, 0, 0.75), 0 0 30px -5px rgba(56, 189, 248, 0.2);
+    transform: translateY(-4px);
   }
 
   .project-thumbnail-wrapper {
     position: relative;
     width: 100%;
-    height: 220px;
-    background: var(--bg-secondary);
+    height: 230px;
+    background: #090d14;
     border-bottom: 1px solid var(--border-light);
     overflow: hidden;
   }
@@ -314,72 +323,75 @@ const projects = [
     height: 100%;
     object-fit: cover;
     object-position: top;
-    transition: transform 0.4s ease;
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .project-card:hover .project-thumbnail {
-    transform: scale(1.04);
+    transform: scale(1.06);
   }
 
   .badge-overlay {
     position: absolute;
-    top: 10px;
-    left: 10px;
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    font-size: 0.7rem;
+    top: 12px;
+    left: 12px;
+    background: rgba(7, 9, 14, 0.8);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    color: var(--accent-cyan);
+    font-size: 0.72rem;
     font-weight: 700;
-    padding: 3px 8px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-light);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(56, 189, 248, 0.3);
   }
 
   .project-details {
-    padding: 22px;
+    padding: 24px;
     display: flex;
     flex-direction: column;
     flex-grow: 1;
   }
 
   .project-header {
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .project-title {
-    font-size: 1.18rem;
-    font-weight: 700;
-    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
     margin-bottom: 4px;
     letter-spacing: -0.02em;
   }
 
   .project-subtitle {
-    font-size: 0.82rem;
-    color: var(--text-muted);
+    font-size: 0.84rem;
+    color: var(--accent-cyan);
   }
 
   .project-summary {
     display: flex;
     flex-direction: column;
     gap: 12px;
-    margin-bottom: 20px;
-    background: var(--bg-secondary);
-    padding: 14px;
-    border-radius: var(--radius-sm);
+    margin-bottom: 22px;
+    background: rgba(255, 255, 255, 0.03);
+    padding: 16px;
+    border-radius: var(--radius-md);
     border: 1px solid var(--border-light);
   }
 
   .summary-item {
-    font-size: 0.84rem;
-    line-height: 1.5;
+    font-size: 0.86rem;
+    line-height: 1.55;
   }
 
   .summary-label {
     display: block;
     font-weight: 700;
-    color: var(--text-muted);
+    color: var(--accent-cyan);
     font-size: 0.7rem;
-    margin-bottom: 2px;
+    margin-bottom: 3px;
+    letter-spacing: 0.06em;
   }
 
   .summary-text {
@@ -388,7 +400,7 @@ const projects = [
 
   .project-footer {
     margin-top: auto;
-    padding-top: 16px;
+    padding-top: 18px;
     border-top: 1px solid var(--border-light);
     display: flex;
     flex-direction: column;
@@ -398,16 +410,16 @@ const projects = [
   .stack-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 7px;
   }
 
   .tech-tag {
     font-size: 0.72rem;
-    border: 1px solid var(--border-light);
-    color: var(--text-secondary);
-    padding: 2px 7px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #cbd5e1;
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    background: rgba(255, 255, 255, 0.04);
   }
 
   .project-actions {
@@ -420,8 +432,8 @@ const projects = [
   .btn-detail {
     background: transparent;
     border: none;
-    color: var(--text-primary);
-    font-size: 0.78rem;
+    color: var(--accent-cyan);
+    font-size: 0.8rem;
     font-weight: 700;
     cursor: pointer;
     padding: 0;
@@ -429,25 +441,28 @@ const projects = [
   }
 
   .btn-detail:hover {
+    color: #ffffff;
     text-decoration: underline;
   }
 
   .btn-demo {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    background: var(--btn-primary-bg);
-    color: var(--btn-primary-text) !important;
+    gap: 6px;
+    background: #ffffff;
+    color: #07090e !important;
     text-decoration: none;
-    font-size: 0.76rem;
+    font-size: 0.78rem;
     font-weight: 700;
-    padding: 5px 12px;
-    border-radius: var(--radius-sm);
+    padding: 6px 14px;
+    border-radius: var(--radius-full);
     transition: var(--transition);
   }
 
   .btn-demo:hover {
-    opacity: 0.85;
+    background: var(--accent-cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.4);
   }
 
   .project-meta-status {
@@ -462,7 +477,9 @@ const projects = [
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(7, 9, 14, 0.88);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
     z-index: 200;
     display: flex;
     align-items: center;
@@ -479,35 +496,37 @@ const projects = [
   }
 
   .modal-box {
-    background: var(--bg-card);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
+    background: rgba(13, 18, 28, 0.96);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-lg);
     width: 100%;
-    max-width: 780px;
+    max-width: 800px;
     max-height: 90vh;
     overflow-y: auto;
     position: relative;
-    padding: 32px;
+    padding: 36px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.8), 0 0 40px -10px rgba(56, 189, 248, 0.2);
   }
 
   .modal-close {
     position: absolute;
     top: 20px;
     right: 20px;
-    background: transparent;
-    border: 1px solid var(--border-light);
-    padding: 4px 10px;
-    border-radius: var(--radius-sm);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
     font-size: 0.76rem;
-    color: var(--text-primary);
+    color: #ffffff;
     cursor: pointer;
     transition: var(--transition);
     z-index: 10;
   }
 
   .modal-close:hover {
-    background: var(--btn-primary-bg);
-    color: var(--btn-primary-text);
+    background: #ffffff;
+    color: #07090e;
+    border-color: #ffffff;
   }
 
   @media (max-width: 600px) {
@@ -515,7 +534,7 @@ const projects = [
       grid-template-columns: 1fr;
     }
     .modal-box {
-      padding: 20px;
+      padding: 24px;
     }
   }
 </style>

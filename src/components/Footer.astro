@@ -49,14 +49,17 @@ const currentYear = new Date().getFullYear();
 
 <style>
   .footer {
-    background: var(--bg-card);
-    padding: 60px 0 30px;
+    background: rgba(10, 14, 22, 0.95);
+    border-top: 1px solid var(--border-light);
+    padding: 70px 0 35px;
+    position: relative;
+    z-index: 2;
   }
 
   .footer-inner {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 45px;
   }
 
   .footer-top {
@@ -67,52 +70,54 @@ const currentYear = new Date().getFullYear();
   }
 
   .footer-brand {
-    max-width: 440px;
+    max-width: 460px;
   }
 
   .brand {
     display: flex;
     align-items: baseline;
-    gap: 6px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 14px;
   }
 
   .brand-name {
-    font-size: 1.1rem;
+    font-size: 1.15rem;
     font-weight: 800;
     letter-spacing: -0.02em;
-    color: var(--text-primary);
+    color: #ffffff;
   }
 
   .brand-role {
     font-size: 0.74rem;
-    color: var(--text-muted);
+    color: var(--accent-cyan);
+    font-weight: 600;
   }
 
   .brand-desc {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
-    line-height: 1.6;
+    line-height: 1.65;
   }
 
   .footer-nav {
     display: flex;
-    gap: 50px;
+    gap: 60px;
     flex-wrap: wrap;
   }
 
   .nav-group {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    font-size: 0.8rem;
+    gap: 10px;
+    font-size: 0.82rem;
   }
 
   .nav-group-title {
     font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-    margin-bottom: 4px;
+    color: var(--accent-cyan);
+    letter-spacing: 0.1em;
+    margin-bottom: 6px;
+    font-size: 0.74rem;
   }
 
   .nav-group a {
@@ -122,15 +127,15 @@ const currentYear = new Date().getFullYear();
   }
 
   .nav-group a:hover {
-    color: var(--text-primary);
-    text-decoration: underline;
+    color: #ffffff;
+    transform: translateX(3px);
   }
 
   .footer-bottom {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding-top: 24px;
+    padding-top: 28px;
     border-top: 1px solid var(--border-light);
     font-size: 0.76rem;
     color: var(--text-muted);
@@ -138,14 +143,19 @@ const currentYear = new Date().getFullYear();
     gap: 16px;
   }
 
+  .copyright {
+    color: var(--text-muted);
+  }
+
   .back-to-top {
-    color: var(--text-primary);
+    color: var(--accent-cyan);
     text-decoration: none;
     font-weight: 600;
+    transition: var(--transition);
   }
 
   .back-to-top:hover {
-    text-decoration: underline;
+    color: #ffffff;
   }
 
   @media (max-width: 768px) {

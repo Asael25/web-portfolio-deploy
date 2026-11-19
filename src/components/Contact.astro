@@ -79,13 +79,18 @@
   .contact-section {
     padding: 90px 0;
     border-bottom: 1px solid var(--border-light);
+    position: relative;
+    z-index: 2;
   }
 
   .contact-card {
-    background: var(--bg-card);
+    background: rgba(13, 18, 28, 0.75);
     border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    padding: 48px;
+    border-radius: var(--radius-lg);
+    padding: 50px;
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    box-shadow: 0 25px 60px -15px rgba(0, 0, 0, 0.7);
   }
 
   .contact-grid {
@@ -96,124 +101,130 @@
   }
 
   .contact-heading {
-    font-size: clamp(1.8rem, 3.2vw, 2.4rem);
+    font-size: clamp(2rem, 3.5vw, 2.6rem);
     font-weight: 800;
     line-height: 1.15;
-    color: var(--text-primary);
+    color: #ffffff;
     margin-bottom: 14px;
     letter-spacing: -0.03em;
   }
 
   .contact-lead {
-    font-size: 0.95rem;
+    font-size: 1rem;
     color: var(--text-secondary);
-    line-height: 1.65;
-    margin-bottom: 28px;
+    line-height: 1.7;
+    margin-bottom: 30px;
   }
 
   .contact-items {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    gap: 14px;
   }
 
   .contact-item {
-    padding: 14px 18px;
-    background: var(--bg-secondary);
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.04);
     border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
+    border-radius: var(--radius-md);
     text-decoration: none;
     color: var(--text-primary);
     transition: var(--transition);
   }
 
   .contact-item:not(.no-link):hover {
-    border-color: var(--border-strong);
+    border-color: rgba(56, 189, 248, 0.4);
+    background: rgba(56, 189, 248, 0.08);
+    transform: translateX(4px);
   }
 
   .item-text {
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 3px;
   }
 
   .item-text .label {
     font-size: 0.72rem;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
+    color: var(--accent-cyan);
+    letter-spacing: 0.1em;
+    font-weight: 600;
   }
 
   .item-text .val {
-    font-size: 0.92rem;
-    font-weight: 600;
-    color: var(--text-primary);
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: #ffffff;
   }
 
   /* Form */
   .contact-form-wrapper {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    padding: 28px;
+    background: rgba(11, 15, 23, 0.85);
+    border: 1px solid var(--border-medium);
+    border-radius: var(--radius-md);
+    padding: 32px;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
   }
 
   .form-header {
     display: flex;
     justify-content: space-between;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
+    margin-bottom: 22px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--border-light);
   }
 
   .form-title {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--text-primary);
+    color: #ffffff;
     letter-spacing: 0.08em;
   }
 
   .form-desc {
     font-size: 0.74rem;
-    color: var(--text-muted);
+    color: var(--accent-cyan);
   }
 
   .form-group {
     display: flex;
     flex-direction: column;
     gap: 6px;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
   }
 
   .form-group label {
     font-size: 0.74rem;
     font-weight: 600;
     color: var(--text-muted);
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
   }
 
   .form-group input,
   .form-group textarea {
     width: 100%;
-    padding: 10px 12px;
-    background: var(--bg-primary);
+    padding: 12px 14px;
+    background: rgba(7, 9, 14, 0.9);
     border: 1px solid var(--border-light);
     border-radius: var(--radius-sm);
-    color: var(--text-primary);
+    color: #ffffff;
     font-family: var(--font-sans);
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     transition: var(--transition);
   }
 
   .form-group input:focus,
   .form-group textarea:focus {
     outline: none;
-    border-color: var(--border-strong);
+    border-color: var(--accent-cyan);
+    box-shadow: 0 0 20px rgba(56, 189, 248, 0.25);
   }
 
   .submit-btn {
     width: 100%;
-    margin-top: 6px;
-    font-size: 0.82rem;
+    margin-top: 8px;
+    font-size: 0.86rem;
+    padding: 13px;
   }
 
   @media (max-width: 968px) {
@@ -222,7 +233,7 @@
       gap: 36px;
     }
     .contact-card {
-      padding: 24px;
+      padding: 28px;
     }
   }
 </style>

@@ -1,0 +1,37 @@
+<div class="scroll-progress" aria-hidden="true"></div>
+<div class="ambient-layer" aria-hidden="true"><div class="ambient-aurora"></div></div>
+
+<script>
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const bar = document.querySelector<HTMLElement>('.scroll-progress');
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (ticking) return; ticking = true;
+    requestAnimationFrame(() => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      if (bar) bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+      ticking = false;
+    });
+  }, { passive: true });
+
+  const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+  }), { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  const outside = (el: Element) => !el.closest('#hero, nav, header');
+
+  // Cinematic headline
+  document.querySelectorAll<HTMLElement>('.section-title').forEach((el) => {
+    if (!outside(el)) return;
+    el.classList.add('cine-title'); io.observe(el);
+  });
+
+  // Soft reveal for cards and text
+  const sel = '.section-tag, .section-subtitle, .card, [class*="-card"], [class*="-item"], section p, section .btn, section li';
+  document.querySelectorAll<HTMLElement>(sel).forEach((el) => {
+    if (!outside(el) || el.classList.contains('cine-title') || el.parentElement?.closest('.reveal')) return;
+    const sibs = el.parentElement ? Array.from(el.parentElement.children) : [];
+    el.style.setProperty('--d', `${Math.min(sibs.indexOf(el), 6) * 0.08}s`);
+    el.classList.add('reveal'); io.observe(el);
+  });
+</script>

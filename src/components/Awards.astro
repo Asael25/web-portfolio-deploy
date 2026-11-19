@@ -11,7 +11,8 @@ const awards = [
       { label: "Kategori", val: "Hardware Innovation" },
       { label: "Peringkat", val: "Juara 1 (Internasional)" }
     ],
-    certificateUrl: "/certificates/jisf-gold-2025.pdf"
+    certificateUrl: "/certificates/jisf-gold-2025.pdf",
+    theme: "gold"
   },
   {
     type: "SILVER MEDAL",
@@ -24,7 +25,8 @@ const awards = [
       { label: "Deviasi Makronutrisi", val: "< 5–7%" },
       { label: "Proyeksi Uptime HW", val: "99,7%" }
     ],
-    certificateUrl: "/certificates/tisiif-silver-2026.pdf"
+    certificateUrl: "/certificates/tisiif-silver-2026.pdf",
+    theme: "silver"
   }
 ];
 ---
@@ -41,9 +43,12 @@ const awards = [
 
     <div class="awards-grid">
       {awards.map((award) => (
-        <div class="award-card">
+        <div class={`award-card award-${award.theme}`}>
           <div class="award-top">
-            <div class="award-badge font-mono">{award.type} &bull; {award.rank}</div>
+            <div class="award-badge font-mono">
+              <span class="badge-dot"></span>
+              {award.type} &bull; {award.rank}
+            </div>
             <span class="award-year font-mono">[{award.year}]</span>
           </div>
 
@@ -63,7 +68,7 @@ const awards = [
           <div class="award-footer">
             <a href={award.certificateUrl} target="_blank" rel="noopener noreferrer" class="cert-link font-mono">
               <span>[LIHAT SERTIFIKAT RESMI PDF]</span>
-              <span>&rarr;</span>
+              <span class="cert-arrow">&rarr;</span>
             </a>
           </div>
         </div>
@@ -76,6 +81,8 @@ const awards = [
   .awards-section {
     padding: 90px 0;
     border-bottom: 1px solid var(--border-light);
+    position: relative;
+    z-index: 2;
   }
 
   .section-header {
@@ -86,40 +93,86 @@ const awards = [
   .awards-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 24px;
+    gap: 26px;
     text-align: left;
   }
 
   .award-card {
-    background: var(--bg-card);
+    background: rgba(13, 18, 28, 0.75);
     border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    padding: 30px;
+    border-radius: var(--radius-lg);
+    padding: 34px;
     transition: var(--transition);
     display: flex;
     flex-direction: column;
     text-align: left;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
+    position: relative;
+    overflow: hidden;
   }
 
-  .award-card:hover {
-    border-color: var(--border-strong);
+  .award-gold {
+    border-color: rgba(251, 191, 36, 0.25);
+  }
+  .award-gold:hover {
+    border-color: rgba(251, 191, 36, 0.6);
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.7), 0 0 35px -5px rgba(251, 191, 36, 0.25);
+    transform: translateY(-3px);
+  }
+
+  .award-silver {
+    border-color: rgba(56, 189, 248, 0.25);
+  }
+  .award-silver:hover {
+    border-color: rgba(56, 189, 248, 0.55);
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.7), 0 0 35px -5px rgba(56, 189, 248, 0.25);
+    transform: translateY(-3px);
   }
 
   .award-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 14px;
+    margin-bottom: 18px;
   }
 
   .award-badge {
     font-size: 0.76rem;
     font-weight: 700;
-    color: var(--text-primary);
-    border: 1px solid var(--border-light);
-    padding: 2px 8px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-secondary);
+    padding: 5px 12px;
+    border-radius: var(--radius-full);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .award-gold .award-badge {
+    background: rgba(251, 191, 36, 0.12);
+    border: 1px solid rgba(251, 191, 36, 0.35);
+    color: #fbbf24;
+  }
+  .award-gold .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #fbbf24;
+    box-shadow: 0 0 8px #fbbf24;
+  }
+
+  .award-silver .award-badge {
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    color: #38bdf8;
+  }
+  .award-silver .badge-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #38bdf8;
+    box-shadow: 0 0 8px #38bdf8;
   }
 
   .award-year {
@@ -128,59 +181,59 @@ const awards = [
   }
 
   .award-title {
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-bottom: 6px;
+    font-size: 1.35rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-bottom: 8px;
     letter-spacing: -0.02em;
     line-height: 1.3;
   }
 
   .award-cat {
-    font-size: 0.78rem;
-    color: var(--text-muted);
-    margin-bottom: 14px;
+    font-size: 0.8rem;
+    color: var(--accent-cyan);
+    margin-bottom: 16px;
   }
 
   .award-desc {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
-    line-height: 1.65;
-    margin-bottom: 22px;
+    line-height: 1.7;
+    margin-bottom: 24px;
   }
 
   .award-metrics {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     gap: 12px;
-    padding-top: 18px;
+    padding-top: 20px;
     border-top: 1px solid var(--border-light);
-    margin-bottom: 20px;
+    margin-bottom: 24px;
   }
 
   .metric-box {
-    background: var(--bg-secondary);
-    padding: 10px 12px;
+    background: rgba(255, 255, 255, 0.04);
+    padding: 12px 14px;
     border: 1px solid var(--border-light);
     border-radius: var(--radius-sm);
   }
 
   .metric-val {
     display: block;
-    font-size: 0.95rem;
+    font-size: 1rem;
     font-weight: 700;
-    color: var(--text-primary);
+    color: #ffffff;
     margin-bottom: 2px;
   }
 
   .metric-label {
-    font-size: 0.7rem;
+    font-size: 0.72rem;
     color: var(--text-muted);
   }
 
   .award-footer {
     margin-top: auto;
-    padding-top: 16px;
+    padding-top: 18px;
     border-top: 1px solid var(--border-light);
   }
 
@@ -188,15 +241,22 @@ const awards = [
     display: inline-flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     font-weight: 700;
-    color: var(--text-primary);
+    color: var(--accent-cyan);
     text-decoration: none;
     transition: var(--transition);
   }
 
   .cert-link:hover {
-    text-decoration: underline;
+    color: #ffffff;
+  }
+  .cert-link:hover .cert-arrow {
+    transform: translateX(4px);
+  }
+
+  .cert-arrow {
+    transition: transform 0.3s ease;
   }
 
   @media (max-width: 868px) {

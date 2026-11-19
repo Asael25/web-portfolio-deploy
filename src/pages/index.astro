@@ -1,9 +1,12 @@
 ---
 import '../styles/global.css';
+import SkyFX from '../components/SkyFX.astro';
+import PortalIntro from '../components/PortalIntro.astro';
 import 'lenis/dist/lenis.css';
 import Navbar from '../components/Navbar.astro';
 import Hero from '../components/Hero.astro';
 import Highlights from '../components/Highlights.astro';
+import CinematicShowcase from '../components/CinematicShowcase.astro';
 import About from '../components/About.astro';
 import Skills from '../components/Skills.astro';
 import Experience from '../components/Experience.astro';
@@ -41,10 +44,13 @@ import Footer from '../components/Footer.astro';
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   </head>
   <body>
+    <PortalIntro />
+    <SkyFX />
     <Navbar />
     <main>
       <Hero />
       <Highlights />
+      <CinematicShowcase />
       <About />
       <Skills />
       <Experience />

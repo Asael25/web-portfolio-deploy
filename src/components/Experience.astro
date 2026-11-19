@@ -175,6 +175,8 @@ const trainings = [
   .experience-section {
     padding: 90px 0;
     border-bottom: 1px solid var(--border-light);
+    position: relative;
+    z-index: 2;
   }
 
   .section-header {
@@ -192,65 +194,71 @@ const trainings = [
   .col-title {
     font-size: 0.82rem;
     font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.1em;
-    margin-bottom: 20px;
-    padding-bottom: 10px;
+    color: var(--accent-cyan);
+    letter-spacing: 0.12em;
+    margin-bottom: 24px;
+    padding-bottom: 12px;
     border-bottom: 1px solid var(--border-light);
   }
 
   .timeline-items {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 22px;
   }
 
   .timeline-card {
-    background: var(--bg-card);
+    background: rgba(13, 18, 28, 0.72);
     border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    padding: 24px;
+    border-radius: var(--radius-lg);
+    padding: 28px;
     transition: var(--transition);
     text-align: left;
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
   }
 
   .timeline-card:hover {
-    border-color: var(--border-strong);
+    border-color: rgba(56, 189, 248, 0.4);
+    box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.7), 0 0 30px -5px rgba(56, 189, 248, 0.18);
+    transform: translateY(-3px);
   }
 
   .exp-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
   }
 
   .exp-period {
     font-size: 0.76rem;
-    color: var(--text-muted);
+    color: var(--accent-cyan);
     letter-spacing: 0.05em;
   }
 
   .exp-badge {
     font-size: 0.72rem;
-    border: 1px solid var(--border-light);
-    padding: 2px 8px;
-    border-radius: var(--radius-sm);
-    color: var(--text-secondary);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    padding: 3px 10px;
+    border-radius: var(--radius-full);
+    color: #cbd5e1;
+    background: rgba(255, 255, 255, 0.05);
   }
 
   .exp-role {
-    font-size: 1.2rem;
-    font-weight: 700;
-    color: var(--text-primary);
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
     margin-bottom: 4px;
     letter-spacing: -0.01em;
   }
 
   .exp-company {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    color: var(--text-secondary);
+    color: #e2e8f0;
     margin-bottom: 14px;
   }
 
@@ -260,26 +268,26 @@ const trainings = [
   }
 
   .exp-desc {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
-    line-height: 1.65;
-    margin-bottom: 16px;
+    line-height: 1.7;
+    margin-bottom: 18px;
   }
 
   .exp-metrics {
     display: flex;
     gap: 12px;
-    margin-bottom: 16px;
+    margin-bottom: 18px;
     flex-wrap: wrap;
   }
 
   .metric-tag {
     font-size: 0.76rem;
-    color: var(--text-primary);
-    background: var(--bg-secondary);
-    padding: 3px 8px;
-    border-radius: var(--radius-sm);
-    border: 1px solid var(--border-light);
+    color: #ffffff;
+    background: rgba(56, 189, 248, 0.1);
+    padding: 4px 12px;
+    border-radius: var(--radius-full);
+    border: 1px solid rgba(56, 189, 248, 0.25);
   }
 
   .exp-tags {
@@ -291,16 +299,22 @@ const trainings = [
   .tech-pill {
     font-size: 0.74rem;
     color: var(--text-muted);
+    background: rgba(255, 255, 255, 0.04);
+    padding: 3px 8px;
+    border-radius: var(--radius-sm);
   }
 
   /* Academic Side */
   .edu-card {
     border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    padding: 24px;
-    background: var(--bg-card);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    background: rgba(13, 18, 28, 0.72);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
     margin-bottom: 24px;
     text-align: left;
+    box-shadow: 0 15px 35px -10px rgba(0, 0, 0, 0.5);
   }
 
   .edu-header {
@@ -311,43 +325,43 @@ const trainings = [
   }
 
   .edu-meta {
-    font-size: 0.72rem;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
+    font-size: 0.74rem;
+    color: var(--accent-cyan);
+    letter-spacing: 0.1em;
   }
 
   .edu-title {
-    font-size: 1.18rem;
-    font-weight: 700;
-    color: var(--text-primary);
-    margin-top: 4px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #ffffff;
+    margin-top: 6px;
     letter-spacing: -0.01em;
   }
 
   .edu-school {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     color: var(--text-secondary);
     margin-bottom: 4px;
   }
 
   .edu-years {
-    font-size: 0.78rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
   }
 
   .edu-gpa {
     text-align: right;
-    border: 1px solid var(--border-light);
-    padding: 10px 14px;
-    border-radius: var(--radius-sm);
-    background: var(--bg-secondary);
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 10px 16px;
+    border-radius: var(--radius-md);
+    background: rgba(56, 189, 248, 0.08);
   }
 
   .gpa-num {
     display: block;
-    font-size: 1.4rem;
-    font-weight: 800;
-    color: var(--text-primary);
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #38bdf8;
     line-height: 1;
   }
 
@@ -360,9 +374,9 @@ const trainings = [
   .sub-label {
     font-size: 0.74rem;
     font-weight: 700;
-    color: var(--text-muted);
-    letter-spacing: 0.08em;
-    margin-bottom: 12px;
+    color: var(--accent-cyan);
+    letter-spacing: 0.1em;
+    margin-bottom: 14px;
   }
 
   .cert-box {
@@ -377,13 +391,19 @@ const trainings = [
 
   .cert-item {
     border: 1px solid var(--border-light);
-    border-radius: var(--radius-sm);
-    padding: 12px 16px;
+    border-radius: var(--radius-md);
+    padding: 14px 18px;
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 14px;
-    background: var(--bg-card);
+    background: rgba(13, 18, 28, 0.6);
+    transition: var(--transition);
+  }
+
+  .cert-item:hover {
+    border-color: rgba(56, 189, 248, 0.35);
+    background: rgba(22, 33, 58, 0.6);
   }
 
   .cert-info {
@@ -392,9 +412,9 @@ const trainings = [
   }
 
   .cert-name {
-    font-size: 0.88rem;
+    font-size: 0.9rem;
     font-weight: 600;
-    color: var(--text-primary);
+    color: #ffffff;
   }
 
   .cert-meta {
@@ -403,31 +423,33 @@ const trainings = [
   }
 
   .cert-link {
-    font-size: 0.74rem;
-    color: var(--text-primary);
+    font-size: 0.76rem;
+    color: var(--accent-cyan);
     text-decoration: none;
     font-weight: 600;
   }
 
   .cert-link:hover {
     text-decoration: underline;
+    color: #ffffff;
   }
 
   .training-list {
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
   }
 
   .training-row {
     display: flex;
-    gap: 8px;
-    font-size: 0.84rem;
+    gap: 10px;
+    font-size: 0.86rem;
     align-items: baseline;
   }
 
   .bullet {
-    color: var(--text-muted);
+    color: var(--accent-cyan);
+    font-weight: 700;
   }
 
   .training-anchor {
@@ -437,11 +459,12 @@ const trainings = [
 
   .training-anchor:hover .t-title {
     text-decoration: underline;
+    color: var(--accent-cyan);
   }
 
   .t-title {
     font-weight: 500;
-    color: var(--text-primary);
+    color: #e2e8f0;
   }
 
   .t-meta {
@@ -451,7 +474,7 @@ const trainings = [
 
   .t-link {
     font-size: 0.72rem;
-    color: var(--text-muted);
+    color: var(--accent-cyan);
     margin-left: 6px;
   }
 
