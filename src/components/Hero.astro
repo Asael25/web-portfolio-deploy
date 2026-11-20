@@ -13,15 +13,27 @@
   <div class="sky-ambient-glow" aria-hidden="true"></div>
 
   <!-- Lightning Flash Ambient Overlay -->
-  <div class="lightning-flash-overlay" id="lightningFlashOverlay" aria-hidden="true"></div>
+  <div
+    class="lightning-flash-overlay"
+    id="lightningFlashOverlay"
+    aria-hidden="true"
+  ></div>
 
   <!-- Procedural Lightning Canvas -->
-  <canvas class="lightning-canvas" id="heroLightningCanvas" aria-hidden="true"></canvas>
+  <canvas
+    class="lightning-canvas"
+    id="heroLightningCanvas"
+    aria-hidden="true"
+  ></canvas>
 
   <!-- Transient Code Shadow Matrix (Illuminated only when lightning strikes) -->
-  <div class="hero-code-shadow font-mono" id="heroCodeShadow" aria-hidden="true">
+  <div
+    class="hero-code-shadow font-mono"
+    id="heroCodeShadow"
+    aria-hidden="true"
+  >
     <div class="code-col left">
-<pre><code>// ARCHITECTURE: LARAVEL 11 ENTERPRISE ENGINE
+      <pre><code>// ARCHITECTURE: LARAVEL 11 ENTERPRISE ENGINE
 Route::middleware(['auth:sanctum', 'throttle:api'])
   ->prefix('v2/core')
   ->group(function () &#123;
@@ -43,7 +55,7 @@ WHERE status = 'OPTIMAL' ORDER BY throughput DESC;</code></pre>
     </div>
 
     <div class="code-col right">
-<pre><code>// REACT.JS & TYPESCRIPT EVENT STREAM
+      <pre><code>// REACT.JS & TYPESCRIPT EVENT STREAM
 export const useAdaptiveCore = (nodeId: string): NodeMetrics => &#123;
   const [metrics, setMetrics] = useState&lt;MatrixState | null&gt;(null);
 
@@ -75,10 +87,9 @@ const hash = SHA256.digest(quantumBuffer);</code></pre>
       </h1>
 
       <p class="hero-description">
-        Full-Stack Web Developer spesialis <strong>Laravel</strong>,{" "}
-        <strong>React.js</strong>, dan <strong>MySQL</strong>. Berfokus pada
-        rekayasa sistem enterprise, otomatisasi proses bisnis, dan platform web
-        komersial berdaya guna tinggi.
+        Full-Stack Web Developer. Berfokus pada rekayasa sistem enterprise,
+        otomatisasi proses bisnis, dan platform web komersial berdaya guna
+        tinggi.
       </p>
 
       <div class="hero-buttons">
@@ -233,7 +244,9 @@ const hash = SHA256.digest(quantumBuffer);</code></pre>
     font-size: clamp(0.68rem, 1.05vw, 0.82rem);
     line-height: 1.55;
     color: rgba(226, 232, 240, 0.72); /* Putih keabu-abuan / silver grey */
-    text-shadow: 0 0 8px rgba(255, 255, 255, 0.4), 0 0 18px rgba(148, 163, 184, 0.35); /* Pure grey-white glow, no blue! */
+    text-shadow:
+      0 0 8px rgba(255, 255, 255, 0.4),
+      0 0 18px rgba(148, 163, 184, 0.35); /* Pure grey-white glow, no blue! */
     white-space: pre;
   }
 
@@ -694,7 +707,9 @@ const hash = SHA256.digest(quantumBuffer);</code></pre>
   // ==========================================
   // REALISTIC LIGHTNING & TRANSIENT CODE SHADOW
   // ==========================================
-  const lightningCanvas = document.getElementById("heroLightningCanvas") as HTMLCanvasElement | null;
+  const lightningCanvas = document.getElementById(
+    "heroLightningCanvas",
+  ) as HTMLCanvasElement | null;
   const flashOverlay = document.getElementById("lightningFlashOverlay");
   const codeShadow = document.getElementById("heroCodeShadow");
 
@@ -707,14 +722,27 @@ const hash = SHA256.digest(quantumBuffer);</code></pre>
     resizeLightning();
     window.addEventListener("resize", resizeLightning);
 
-    interface Point { x: number; y: number }
+    interface Point {
+      x: number;
+      y: number;
+    }
 
     // Generate branching lightning bolt fractal segments
-    function createBolt(start: Point, end: Point, maxDisplace: number, branchProb: number): { segments: [Point, Point][]; branches: [Point, Point][] } {
+    function createBolt(
+      start: Point,
+      end: Point,
+      maxDisplace: number,
+      branchProb: number,
+    ): { segments: [Point, Point][]; branches: [Point, Point][] } {
       const segments: [Point, Point][] = [];
       const branches: [Point, Point][] = [];
 
-      function subdivide(p1: Point, p2: Point, displace: number, isBranch = false) {
+      function subdivide(
+        p1: Point,
+        p2: Point,
+        displace: number,
+        isBranch = false,
+      ) {
         if (displace < 4) {
           if (isBranch) branches.push([p1, p2]);
           else segments.push([p1, p2]);
@@ -729,11 +757,12 @@ const hash = SHA256.digest(quantumBuffer);</code></pre>
 
         // Random branching fork
         if (!isBranch && Math.random() < branchProb && displace > 16) {
-          const angle = (Math.random() * 0.6 + 0.3) * (Math.random() > 0.5 ? 1 : -1);
+          const angle =
+            (Math.random() * 0.6 + 0.3) * (Math.random() > 0.5 ? 1 : -1);
           const len = (p2.y - p1.y) * 0.45;
           const branchEnd: Point = {
             x: mid.x + Math.sin(angle) * len,
-            y: mid.y + Math.cos(angle) * len
+            y: mid.y + Math.cos(angle) * len,
           };
           subdivide(mid, branchEnd, displace / 2.2, true);
         }
@@ -759,7 +788,12 @@ const hash = SHA256.digest(quantumBuffer);</code></pre>
       const endX = startX + (Math.random() - 0.5) * w * 0.35;
       const endY = h * (0.55 + Math.random() * 0.25);
 
-      const bolt = createBolt({ x: startX, y: startY }, { x: endX, y: endY }, 90, 0.4);
+      const bolt = createBolt(
+        { x: startX, y: startY },
+        { x: endX, y: endY },
+        90,
+        0.4,
+      );
 
       // Realistic multi-pulse lightning flicker pattern
       const flashPattern = [
@@ -768,7 +802,7 @@ const hash = SHA256.digest(quantumBuffer);</code></pre>
         { time: 90, intensity: 1.0 },
         { time: 180, intensity: 0.5 },
         { time: 260, intensity: 0.2 },
-        { time: 380, intensity: 0.0 }
+        { time: 380, intensity: 0.0 },
       ];
 
       function drawBolt(alpha: number) {
@@ -809,7 +843,8 @@ const hash = SHA256.digest(quantumBuffer);</code></pre>
       flashPattern.forEach(({ time, intensity }) => {
         setTimeout(() => {
           drawBolt(intensity);
-          if (flashOverlay) flashOverlay.style.opacity = String(intensity * 0.85);
+          if (flashOverlay)
+            flashOverlay.style.opacity = String(intensity * 0.85);
           // Faint code shadow appears during flash and vanishes when lightning decays
           if (codeShadow) codeShadow.style.opacity = String(intensity * 0.45);
 
