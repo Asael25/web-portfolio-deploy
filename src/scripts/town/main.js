@@ -156,6 +156,7 @@ export async function startTown(canvas, { onNight, onHover, onPick }) {
     const s = islands[i];
     const side = i % 2 ? 1 : -1;
     // Pelabuhan skill: di layar tegak ubin logo butuh ruang lebih
+    if (i === 9 && !wide) return { u: s.u, v: s.v, h: Math.max(11 / a, 18.5), ox: 0, oy: 0.17 };
     if (i === 8 && !wide) return { u: s.u, v: s.v, h: Math.max(12.8 / a, 21), ox: 0, oy: 0.2 };
     return wide
       ? { u: s.u, v: s.v, h: Math.max(12.5, 19 / a), ox: side * 0.2, oy: -0.08 }
@@ -169,9 +170,15 @@ export async function startTown(canvas, { onNight, onHover, onPick }) {
   let night = null;
 
   let moved = 0;
-  const measure = () => (goal = clamp(scrollY / innerHeight, 0, LAST));
+  // Jarak antar section, bukan innerHeight: di HP innerHeight berubah saat bilah alamat menyusut
+  const second = document.querySelectorAll(".stop")[1];
+  const measure = () => (goal = clamp(scrollY / second.offsetTop, 0, LAST));
   addEventListener("scroll", measure, { passive: true });
-  addEventListener("resize", () => (resize(), measure()));
+  addEventListener("resize", () => {
+    // Bilah alamat HP memicu resize tanpa mengubah ukuran kanvas: jangan bangun ulang
+    if (canvas.clientWidth !== W || canvas.clientHeight !== H) resize();
+    measure();
+  });
   resize();
   measure();
   p = goal;

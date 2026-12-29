@@ -114,6 +114,10 @@ h3 {
   padding-top: clamp(84px, 12svh, 130px);
   position: relative;
 }
+/* Section terakhir setinggi layar penuh, supaya ujung gulir tepat di sini saat bilah alamat HP hilang */
+.end {
+  height: 100lvh;
+}
 .hero h1 {
   font-size: min(8.9vw, 21svh);
   line-height: 1.12;
@@ -527,10 +531,24 @@ dialog > img {
   }
 }
 
-/* Ponsel pendek: foto tersedia di dialog, pulaunya diberi ruang */
+/* Ponsel pendek: foto di samping judul, pulaunya diberi ruang */
 @media (max-aspect-ratio: 95/100) and (max-height: 740px) {
+  .about .cap {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 14px;
+  }
+  .about .cap > :not(.face, h2) {
+    grid-column: 1 / -1;
+  }
+  .about .cap h2 {
+    font-size: 7.4vw;
+  }
   .face {
-    display: none;
+    width: 76px;
+    height: 76px;
+    margin: 0;
   }
   .wall li {
     height: 42px;

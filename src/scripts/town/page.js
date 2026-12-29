@@ -41,7 +41,8 @@ import("./main.js")
 // Teks memudar di antara dua pulau supaya tidak menimpa dunia 3D
 function fade() {
   if (root.classList.contains("flat")) return stops.forEach((s) => (s.style.opacity = ""));
-  const at = scrollY / innerHeight;
+  // Tinggi section, bukan innerHeight: di HP innerHeight berubah saat bilah alamat menyusut
+  const at = Math.min(stops.length - 1, scrollY / stops[1].offsetTop);
   stops.forEach((s, i) => {
     const o = Math.min(1, Math.max(0, (0.42 - Math.abs(at - i)) / 0.2));
     s.style.opacity = o;
