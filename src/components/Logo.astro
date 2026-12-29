@@ -1,0 +1,12 @@
+---
+// Logo skill dari sprite di index.astro. Composer berkas terpisah karena gambarnya besar.
+const { id } = Astro.props;
+---
+
+{
+  id === "composer" ? (
+    <img class="ico" src="/images/town/composer.svg" alt="" width="24" height="24" loading="lazy" />
+  ) : (
+    <svg class:list={["ico", id]} aria-hidden="true"><use href={`#i-${id}`} /></svg>
+  )
+}

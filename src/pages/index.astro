@@ -1,116 +1,244 @@
 ---
-import "../styles/global.css";
-import SkyFX from "../components/SkyFX.astro";
-import PortalIntro from "../components/PortalIntro.astro";
-import "lenis/dist/lenis.css";
-import Navbar from "../components/Navbar.astro";
-import Hero from "../components/Hero.astro";
-import Highlights from "../components/Highlights.astro";
-import CinematicShowcase from "../components/CinematicShowcase.astro";
-import About from "../components/About.astro";
-import Skills from "../components/Skills.astro";
-import Experience from "../components/Experience.astro";
-import Awards from "../components/Awards.astro";
-import Story from "../components/Story.astro";
-import Projects from "../components/Projects.astro";
-import Contact from "../components/Contact.astro";
-import Footer from "../components/Footer.astro";
+// Surya Asael: kota kecil. Setiap proyek adalah satu pulau.
+// Gaya: src/styles/town.css · 3D: src/scripts/town/ · Versi lama: src/_legacy/v5-mosaic/
+import "@fontsource-variable/unbounded";
+import "@fontsource-variable/onest";
+import "../styles/town.css";
+import Logo from "../components/Logo.astro";
+
+import icons from "../data/skill-icons.js";
+
+const img = "/images/town/";
+const wa = "https://wa.me/6285748174086";
+const cv = "/Resume_Surya_Asael.pdf";
+
+const projects = [
+  { id: "mcrepes", name: "M'Crepes", line: "Stok bahan yang menghitung sendiri kapan harus belanja.", role: "Skripsi S1", tags: ["Laravel", "MySQL", "EOQ & ROP", "Chart.js"] },
+  { id: "binamarga", name: "Bina Marga", line: "Arsip dinas Jawa Timur, dari kardus ke web.", role: "Magang DPU Bina Marga Jatim", tags: ["Laravel", "Bootstrap"] },
+  { id: "chandrakirana", name: "Chandra Kirana", line: "Profil perusahaan untuk kontraktor.", role: "Company profile", tags: ["Tailwind", "JavaScript"] },
+  { id: "boltz", name: "Bolt-Z Laundry", line: "Laundry kilat, pesan lewat WhatsApp.", role: "Landing page", tags: ["React", "Tailwind", "Framer Motion"], url: "https://bolt-z-laundry.netlify.app" },
+  { id: "bptrans", name: "BP Trans", line: "Sewa mobil dan antar jemput dari Gresik.", role: "Landing page", tags: ["React", "Vite", "Tailwind"], url: "https://bptrans.netlify.app" },
+  { id: "evaduta", name: "Eva Duta", line: "Katalog solusi kimia untuk industri.", role: "Landing page B2B", tags: ["React"], url: "https://evadutaperkasa.netlify.app" },
+  { id: "weather", name: "El Mini Weather", line: "Cuaca kotamu, jam demi jam.", role: "Aplikasi web", tags: ["React", "OpenWeather API"], url: "https://elminiweather.netlify.app" },
+];
+
+// Setiap skill: [ikon, nama]. Ikon ada di src/data/skill-icons.js
+const skills = [
+  ["Bahasa pemrograman", [["php", "PHP"], ["typescript", "TypeScript"], ["javascript", "JavaScript"], ["sql", "SQL"], ["html", "HTML"], ["css", "CSS"]]],
+  ["Backend", [["laravel", "Laravel 12"], ["api", "REST API"], ["laravel", "Laravel Sanctum"], ["laravel", "Laravel Reverb (WebSocket)"], ["modular", "Arsitektur modular"]]],
+  ["Frontend", [["vue", "Vue 3"], ["vite", "Vite"], ["aggrid", "AG Grid"], ["responsive", "Desain responsif"], ["theme", "Design token dan multi-tema"]]],
+  ["Database", [["mysql", "MySQL"], ["migration", "Migration"], ["seeder", "Seeder"], ["lock", "Optimistic locking"]]],
+  ["DevOps & deployment", [["docker", "Docker (Synology Container Manager)"], ["synology", "Synology NAS"], ["server", "Server on-premise"]]],
+  ["Version control", [["git", "Git"], ["github", "GitHub"], ["branch", "Branching"], ["pr", "Pull request"], ["merge", "Merge"]]],
+  ["Keamanan aplikasi", [["access", "Hak akses per role, cabang, dan kolom"], ["auth", "Autentikasi"], ["shield", "Pencegahan XSS"], ["log", "Log aktivitas"]]],
+  ["Data & pelaporan", [["excel", "Impor/ekspor Excel"], ["pdf", "Ekspor PDF"], ["chart", "Dashboard KPI"]]],
+  ["Testing & tools", [["phpunit", "PHPUnit"], ["postman", "Postman"], ["composer", "Composer"], ["npm", "npm"]]],
+  ["Pemahaman bisnis", [["factory", "ERP manufaktur"], ["route", "Alur produksi (WIP)"], ["calendar", "PPIC"], ["qc", "QC"]]],
+  ["Lainnya", [["book", "Dokumentasi teknis"], ["claude", "Pengembangan dengan bantuan AI (Claude Code)"]]],
+];
+// Yang tampil langsung di section
+const wall = [
+  ["laravel", "Laravel"], ["php", "PHP"], ["vue", "Vue"], ["typescript", "TypeScript"], ["javascript", "JavaScript"],
+  ["mysql", "MySQL"], ["sql", "SQL"], ["html", "HTML"], ["css", "CSS"], ["vite", "Vite"],
+  ["docker", "Docker"], ["synology", "Synology"], ["git", "Git"], ["github", "GitHub"], ["aggrid", "AG Grid"],
+  ["phpunit", "PHPUnit"], ["postman", "Postman"], ["composer", "Composer"], ["npm", "npm"], ["claude", "Claude"],
+];
+
+const photos = [
+  ["wisuda", "Wisuda S.Kom", "2026"],
+  ["jisf", "Gold Medal JISF", "2025"],
+  ["tisiif", "Silver Medal TISIIF", "2026"],
+  ["pitching", "Pitching KALORA", "2026"],
+  ["magang", "Magang Bina Marga", "2025"],
+  ["kkn", "KKN Mojokerto", "2025"],
+  ["poster", "Publikasi UNTAG", "2025"],
+];
+
+const track = [
+  ["2026", "Web Developer", "Codevela, Gresik"],
+  ["2025", "Fullstack Intern", "DPU Bina Marga Jatim"],
+  ["2022–26", "S1 Informatika, IPK 3.62", "UNTAG Surabaya"],
+  ["2025", "Gold Medal JISF", "Smart Fruit Salad Box", "jisf-gold-2025"],
+  ["2026", "Silver Medal TISIIF", "KALORA", "tisiif-silver-2026"],
+  ["2026", "Junior Web Programmer", "BNSP", "bnsp-programmer"],
+  ["2026", "AI for Developers", "Hacktiv8", "hacktiv8-ai"],
+  ["2026", "TOEFL", "Central Course", "toefl-cert"],
+  ["2024", "Data Analytics", "RevoU", "revou-data-analytics"],
+  ["2023", "Dasar Pemrograman", "Dicoding", "dicoding-programming"],
+];
 ---
 
 <!doctype html>
 <html lang="id">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="alternate icon" href="/favicon.ico" />
-    <meta name="generator" content={Astro.generator} />
-
-    <!-- Primary Meta Tags -->
-    <title>Surya Asael, S.Kom | Web & Software Developer Portfolio</title>
-    <meta
-      name="title"
-      content="Surya Asael, S.Kom | Web & Software Developer Portfolio"
-    />
-    <meta
-      name="description"
-      content="Portofolio resmi Surya Asael, S.Kom - Full-Stack Web Developer berpengalaman dengan Laravel, React.js, dan MySQL. Lulusan S1 Informatika UNTAG Surabaya dengan sertifikasi BNSP dan penghargaan internasional."
-    />
-    <meta
-      name="keywords"
-      content="Surya Asael, Web Developer, Full-Stack Developer, Laravel, React, Tailwind CSS, Portfolio, UNTAG Surabaya, S.Kom"
-    />
+    <title>Surya Asael, S.Kom | Software Engineer</title>
+    <meta name="description" content="Surya Asael, S.Kom. Software engineer di Gresik dan Surabaya." />
     <meta name="author" content="Surya Asael" />
-
-    <!-- Open Graph / Facebook -->
+    <meta name="theme-color" content="#2f7089" />
     <meta property="og:type" content="website" />
-    <meta
-      property="og:title"
-      content="Surya Asael, S.Kom | Web & Software Developer"
-    />
-    <meta
-      property="og:description"
-      content="Portofolio resmi Surya Asael - Full-Stack Developer."
-    />
-    <meta property="og:image" content="/images/surya-hero.png" />
-
-    <!-- Preconnect Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <meta property="og:title" content="Surya Asael, S.Kom | Software Engineer" />
+    <meta property="og:image" content="/images/surya-hero-user-2x.png" />
   </head>
   <body>
-    <PortalIntro />
-    <SkyFX />
-    <Navbar />
+    <svg class="sprite" aria-hidden="true">
+      {
+        Object.entries(icons).map(([id, i]) => (
+          <symbol
+            id={`i-${id}`}
+            viewBox={i.box ?? "0 0 24 24"}
+            fill={i.line ? "none" : i.color}
+            stroke={i.line ? "currentColor" : undefined}
+            stroke-width={i.line ? "2" : undefined}
+            stroke-linecap={i.line ? "round" : undefined}
+            stroke-linejoin={i.line ? "round" : undefined}
+            set:html={i.body}
+          />
+        ))
+      }
+    </svg>
+    <canvas id="town" aria-hidden="true"></canvas>
+    <div class="tag" id="tag" aria-hidden="true"></div>
+
+    <header class="top">
+      <a href="#rumah" class="logo" aria-label="Surya Asael, ke atas">S<b>/</b>A</a>
+      <nav aria-label="Navigasi utama">
+        <a href="#karya">Karya</a>
+        <a href="#skill">Skill</a>
+        <a href="#tentang">Tentang</a>
+        <a href="#kontak">Kontak</a>
+      </nav>
+    </header>
+
     <main>
-      <Hero />
-      <Highlights />
-      <CinematicShowcase />
-      <About />
-      <Skills />
-      <Experience />
-      <Awards />
-      <Story />
-      <Projects />
-      <Contact />
-    </main>
-    <Footer />
+      <section class="stop hero" id="rumah">
+        <h1>Surya <span>Asael<small>, S.Kom</small></span></h1>
+        <p>Software Engineer</p>
+      </section>
 
-    <script>
-      import Lenis from "lenis";
-
-      // Initialize Lenis smooth scroll
-      const lenis = new Lenis({
-        duration: 1.15,
-        easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-        smoothWheel: true,
-      });
-
-      function raf(time: number) {
-        lenis.raf(time);
-        requestAnimationFrame(raf);
+      {
+        projects.map((p, i) => (
+          <section class:list={["stop", "work", { flip: i % 2 }]} id={i === 0 ? "karya" : p.id}>
+            <div class="cap">
+              <h2>{p.name}</h2>
+              <p>{p.line}</p>
+              <button class="shot" type="button" data-open={`d-${p.id}`} aria-label={`Lihat detail ${p.name}`}>
+                <img src={`${img}${p.id}-s.webp`} alt="" width="560" height="300" loading="lazy" />
+              </button>
+            </div>
+          </section>
+        ))
       }
 
-      requestAnimationFrame(raf);
+      <section class="stop skills flip" id="skill">
+        <div class="cap">
+          <h2>Skill</h2>
+          <ul class="wall">
+            {wall.map(([id, name]) => <li><Logo id={id} /><span>{name}</span></li>)}
+          </ul>
+          <div class="acts">
+            <button class="btn" type="button" data-open="d-skill">Semua skill</button>
+          </div>
+        </div>
+      </section>
 
-      // Smooth scroll for internal anchor navigation
-      document
-        .querySelectorAll('a[href^="#"], a[href^="/#"]')
-        .forEach((anchor) => {
-          anchor.addEventListener("click", (e) => {
-            const href = anchor.getAttribute("href");
-            if (href) {
-              const hash = href.startsWith("/#") ? href.substring(1) : href;
-              if (hash.length > 1) {
-                const target = document.querySelector(hash);
-                if (target) {
-                  e.preventDefault();
-                  lenis.scrollTo(target as HTMLElement, { offset: -60 });
-                }
-              }
-            }
-          });
-        });
+      <section class="stop about" id="tentang">
+        <div class="cap">
+          <img class="face" src={`${img}surya.webp`} alt="Surya Asael" width="677" height="1000" loading="lazy" />
+          <h2>Dua medali, satu toga</h2>
+          <p>Sarjana Informatika UNTAG Surabaya. Emas JISF 2025, perak TISIIF 2026.</p>
+          <div class="acts">
+            <button class="btn" type="button" data-open="d-foto">Lihat foto</button>
+            <button class="btn ghost" type="button" data-open="d-jejak">Rekam jejak</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="stop hero end" id="kontak">
+        <h2>Bangun bareng?</h2>
+        <p>Terbuka untuk full-time, kontrak, dan freelance.</p>
+        <div class="acts">
+          <a class="btn" href="mailto:suryaasael6@gmail.com">Kirim email</a>
+          <a class="btn ghost" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a class="btn ghost" href={cv} download>Unduh CV</a>
+        </div>
+        <footer>© 2026 Surya Asael, S.Kom. Gresik, Jawa Timur.</footer>
+      </section>
+    </main>
+
+    {
+      projects.map((p) => (
+        <dialog id={`d-${p.id}`} aria-labelledby={`t-${p.id}`}>
+          <button class="x" type="button" data-close aria-label="Tutup">×</button>
+          <img src={`${img}${p.id}.webp`} alt={`Tampilan ${p.name}`} loading="lazy" />
+          <div class="d-body">
+            <h3 id={`t-${p.id}`}>{p.name}</h3>
+            <p>{p.role}. {p.tags.join(", ")}.</p>
+            {p.url && (
+              <a class="btn" href={p.url} target="_blank" rel="noopener noreferrer">Buka situs</a>
+            )}
+          </div>
+        </dialog>
+      ))
+    }
+
+    <dialog id="d-skill" class="wide" aria-labelledby="t-skill">
+      <button class="x" type="button" data-close aria-label="Tutup">×</button>
+      <div class="d-body">
+        <h3 id="t-skill">Skill</h3>
+        <div class="groups">
+          {
+            skills.map(([title, items]) => (
+              <section>
+                <h4>{title}</h4>
+                <ul>{items.map(([id, name]) => <li><Logo id={id} />{name}</li>)}</ul>
+              </section>
+            ))
+          }
+        </div>
+      </div>
+    </dialog>
+
+    <dialog id="d-foto" class="wide" aria-labelledby="t-foto">
+      <button class="x" type="button" data-close aria-label="Tutup">×</button>
+      <div class="d-body"><h3 id="t-foto">Foto</h3></div>
+      <div class="photos" tabindex="0" role="group" aria-label="Foto, geser ke samping">
+        {
+          photos.map(([f, t, y]) => (
+            <figure>
+              <img src={`${img}${f}.webp`} alt={t} loading="lazy" />
+              <figcaption>{t}, {y}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
+    </dialog>
+
+    <dialog id="d-jejak" aria-labelledby="t-jejak">
+      <button class="x" type="button" data-close aria-label="Tutup">×</button>
+      <div class="d-body">
+        <h3 id="t-jejak">Rekam jejak</h3>
+        <ul class="track">
+          {
+            track.map(([y, t, w, pdf]) => (
+              <li>
+                <time>{y}</time>
+                <span><b>{t}</b>{w}</span>
+                {pdf && (
+                  <a href={`/certificates/${pdf}.pdf`} target="_blank" rel="noopener noreferrer" aria-label={`Sertifikat ${t} (PDF)`}>PDF</a>
+                )}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </dialog>
+
+    <script>
+      import "../scripts/town/page.js";
     </script>
   </body>
 </html>

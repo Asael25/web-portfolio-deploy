@@ -1,0 +1,560 @@
+/* Kota kecil Surya: teks seperlunya di atas kanvas 3D */
+:root {
+  --ink: #ffffff;
+  --accent: #ff6b1a;
+  --paper: #ffffff;
+  --display: "Unbounded Variable", "Arial Rounded MT Bold", sans-serif;
+  --text: "Onest Variable", system-ui, sans-serif;
+  --pad: clamp(20px, 4vw, 64px);
+  --out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background: linear-gradient(#2f7089, #0d4059) fixed;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font: 500 clamp(1rem, 0.95rem + 0.3vw, 1.2rem) / 1.5 var(--text);
+  color: var(--ink);
+  transition: color 0.5s;
+  overflow-x: clip;
+}
+
+#town {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100lvh;
+  z-index: -1;
+  opacity: 0;
+  transition: opacity 0.6s;
+}
+.ready #town {
+  opacity: 1;
+}
+
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 8px;
+}
+
+/* ---------- Kepala ---------- */
+.top {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 18px var(--pad);
+  pointer-events: none;
+}
+.top a {
+  pointer-events: auto;
+  text-decoration: none;
+}
+.logo {
+  font: 800 1.15rem/1 var(--display);
+  padding: 12px 0;
+}
+.logo b {
+  color: var(--accent);
+}
+.top nav {
+  display: flex;
+  gap: clamp(2px, 1.4vw, 20px);
+}
+.top nav a {
+  font-weight: 600;
+  font-size: 1rem;
+  padding: 10px;
+}
+.top nav a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 6px;
+}
+
+/* ---------- Pemberhentian ---------- */
+.stop {
+  height: 100svh;
+  min-height: 100svh;
+  padding: var(--pad);
+  display: flex;
+  align-items: center;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: 800;
+  letter-spacing: -0.025em;
+  line-height: 1.04;
+  text-wrap: balance;
+}
+.hero {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding-top: clamp(84px, 12svh, 130px);
+  position: relative;
+}
+.hero h1 {
+  font-size: min(8.9vw, 21svh);
+  line-height: 1.12;
+}
+.hero h1 span {
+  white-space: nowrap;
+}
+.hero h1 small {
+  font-size: 0.42em;
+  letter-spacing: -0.01em;
+}
+.hero h2 {
+  font-size: min(6vw, 11.5svh);
+}
+.hero p {
+  text-wrap: balance;
+  margin-top: clamp(10px, 1.8svh, 20px);
+}
+.hero h1 {
+  animation: rise 0.9s var(--out) both;
+}
+@keyframes rise {
+  from {
+    transform: translateY(0.35em);
+    opacity: 0;
+  }
+}
+
+.cap {
+  width: min(38vw, 500px);
+}
+.flip {
+  justify-content: flex-end;
+}
+.cap h2 {
+  font-size: clamp(2rem, 4.1vw, 4rem);
+  overflow-wrap: break-word;
+}
+.cap p {
+  margin-top: 16px;
+  max-width: 30ch;
+  text-wrap: balance;
+}
+.shot {
+  display: block;
+  width: min(100%, 330px);
+  margin-top: 28px;
+  padding: 7px;
+  border: 0;
+  border-radius: 18px;
+  background: var(--paper);
+  box-shadow: 0 18px 40px -18px rgb(4 16 30 / 0.8);
+  cursor: pointer;
+  transform: rotate(-2deg);
+  transition: transform 0.35s var(--out);
+}
+.flip .shot {
+  transform: rotate(2deg);
+}
+.shot:hover,
+.shot:focus-visible {
+  transform: scale(1.05);
+}
+.shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+/* ---------- Skill ---------- */
+.sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+.ico {
+  display: block;
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+/* Logo berbentuk tulisan perlu lebih lebar agar terbaca */
+.wall .mysql {
+  transform: scale(1.4);
+}
+.wall .synology {
+  transform: scale(1.9);
+}
+.groups .mysql,
+.groups .synology {
+  transform: scale(1.3);
+}
+.skills .cap {
+  width: min(44vw, 590px);
+}
+.wall {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: clamp(6px, 0.8vw, 11px);
+  margin-top: clamp(14px, 3svh, 28px);
+}
+.wall li {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 7px;
+  height: clamp(62px, 11.5svh, 96px);
+  border-radius: 18px;
+  background: var(--paper);
+  color: #142a6b;
+  font-size: 0.8rem;
+  font-weight: 600;
+  line-height: 1.1;
+  white-space: nowrap;
+  box-shadow:
+    0 4px 0 #b9c6da,
+    0 18px 26px -14px rgb(4 16 30 / 0.7);
+  transition: transform 0.3s var(--out);
+}
+.wall li:hover {
+  transform: translateY(-5px);
+}
+.groups {
+  columns: 3 280px;
+  column-gap: 40px;
+  margin-top: 22px;
+}
+.groups section {
+  break-inside: avoid;
+  padding-bottom: 26px;
+}
+.groups h4 {
+  font: 700 1rem/1.3 var(--display);
+  letter-spacing: -0.01em;
+}
+.groups ul {
+  list-style: none;
+  margin-top: 8px;
+}
+.groups li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+  font-size: 1rem;
+  line-height: 1.3;
+}
+.groups .ico {
+  width: 24px;
+  height: 24px;
+}
+
+.face {
+  display: block;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  object-position: 50% 0;
+  border-radius: 50%;
+  background: var(--accent);
+  margin-bottom: 22px;
+}
+.acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+.hero .acts {
+  justify-content: center;
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #0e1d4a;
+  font: 700 1rem/1 var(--text);
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: transform 0.25s var(--out);
+}
+.btn:hover {
+  transform: translateY(-3px);
+}
+.btn:active {
+  transform: scale(0.96);
+}
+.btn.ghost {
+  background: var(--paper);
+  color: #142a6b;
+}
+footer {
+  position: absolute;
+  inset: auto 0 20px;
+  font-size: 0.9rem;
+}
+
+/* Label pulau saat kursor lewat */
+.tag {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+}
+.tag::first-line {
+  line-height: 1;
+}
+.over .tag {
+  opacity: 1;
+}
+.over body {
+  cursor: pointer;
+}
+.tag {
+  margin: 18px 0 0 18px;
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: var(--paper);
+  color: #142a6b;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* ---------- Dialog ---------- */
+dialog {
+  margin: auto;
+  width: min(880px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: 26px;
+  background: var(--paper);
+  color: #142a6b;
+}
+dialog.wide {
+  width: min(1180px, calc(100vw - 32px));
+}
+dialog[open] {
+  animation: pop 0.45s var(--out);
+}
+@keyframes pop {
+  from {
+    transform: translateY(40px) scale(0.94);
+    opacity: 0;
+  }
+}
+dialog::backdrop {
+  background: rgb(14 29 74 / 0.55);
+}
+dialog > img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.x {
+  position: sticky;
+  top: 12px;
+  float: right;
+  z-index: 2;
+  width: 46px;
+  height: 46px;
+  margin: 12px 12px -58px 0;
+  border: 0;
+  border-radius: 50%;
+  background: #142a6b;
+  color: #fff;
+  font: 500 1.6rem/1 var(--text);
+  cursor: pointer;
+}
+.d-body {
+  padding: clamp(20px, 3vw, 32px);
+}
+.d-body h3 {
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  padding-right: 60px;
+}
+.d-body p {
+  margin: 10px 0 0;
+}
+.d-body .btn {
+  margin-top: 20px;
+}
+.photos {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding: 0 clamp(20px, 3vw, 32px) 28px;
+}
+.photos figure {
+  flex: none;
+  scroll-snap-align: center;
+}
+.photos img {
+  display: block;
+  height: min(56svh, 480px);
+  width: auto;
+  max-width: 78vw;
+  object-fit: cover;
+  border-radius: 16px;
+}
+.photos figcaption {
+  margin-top: 10px;
+  font-weight: 600;
+}
+.track {
+  list-style: none;
+  margin-top: 18px;
+}
+.track li {
+  display: grid;
+  grid-template-columns: 88px 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 12px 0;
+}
+.track li + li {
+  border-top: 1px solid #dbe4f3;
+}
+.track time {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.track b {
+  display: block;
+}
+.track a {
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #e6effb;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+/* ---------- Layar tegak ---------- */
+@media (max-aspect-ratio: 95/100) {
+  .hero h1 {
+    font-size: 16.5vw;
+  }
+  .hero h2 {
+    font-size: 11.5vw;
+  }
+  .work,
+  .skills,
+  .about {
+    align-items: flex-end;
+    justify-content: flex-start;
+    padding-bottom: max(28px, 4svh);
+  }
+  .cap,
+  .skills .cap {
+    width: 100%;
+  }
+  .wall li {
+    height: clamp(50px, 7.6svh, 96px);
+    border-radius: 14px;
+    gap: 5px;
+    font-size: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+  .wall .ico {
+    width: 24px;
+    height: 24px;
+  }
+  .cap h2 {
+    font-size: clamp(1.9rem, 9.4vw, 4rem);
+  }
+  .cap p {
+    margin-top: 10px;
+  }
+  .shot {
+    width: min(56vw, 300px);
+    margin-top: 16px;
+  }
+  .flip .shot {
+    transform: rotate(-2deg);
+  }
+  .face {
+    width: 92px;
+    height: 92px;
+    margin-bottom: 14px;
+  }
+  .acts {
+    margin-top: 18px;
+  }
+  .top nav {
+    gap: 0;
+  }
+  .top nav a {
+    padding: 10px clamp(5px, 1.9vw, 12px);
+  }
+}
+
+@media (max-aspect-ratio: 95/100) and (min-width: 600px) {
+  .wall li {
+    font-size: 0.95rem;
+  }
+  .wall .ico {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* Ponsel pendek: foto tersedia di dialog, pulaunya diberi ruang */
+@media (max-aspect-ratio: 95/100) and (max-height: 740px) {
+  .face {
+    display: none;
+  }
+  .wall li {
+    height: 42px;
+  }
+  /* nama lengkap ada di dialog; di sini tetap terbaca pembaca layar */
+  .wall span {
+    position: absolute;
+    clip-path: inset(50%);
+  }
+}
+
+/* Tanpa WebGL */
+.flat.night {
+  background: #101c4c;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
