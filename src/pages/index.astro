@@ -4,13 +4,27 @@
 import "@fontsource-variable/unbounded";
 import "@fontsource-variable/onest";
 import "../styles/town.css";
+import onest from "@fontsource-variable/onest/files/onest-latin-wght-normal.woff2?url";
+import unbounded from "@fontsource-variable/unbounded/files/unbounded-latin-wght-normal.woff2?url";
 import Logo from "../components/Logo.astro";
 
 import icons from "../data/skill-icons.js";
 
+// Pratinjau link (WhatsApp, LinkedIn) butuh alamat lengkap; domain diatur di astro.config.mjs
+const home = new URL("/", Astro.site).href;
+const card = new URL("/images/pratinjau.jpg", Astro.site).href;
+
 const img = "/images/town/";
 const wa = "https://wa.me/6285748174086";
 const cv = "/Resume_Surya_Asael.pdf";
+
+// Gambar pembuka per bentuk layar; media sama dengan .poster di town.css
+const posters = [
+  ["kota-hp", "(max-aspect-ratio: 60/100)"],
+  ["kota-tablet", "(min-aspect-ratio: 60.01/100) and (max-aspect-ratio: 95/100)"],
+  ["kota", "(min-aspect-ratio: 95.01/100) and (max-aspect-ratio: 195/100)"],
+  ["kota-lebar", "(min-aspect-ratio: 195.01/100)"],
+];
 
 const projects = [
   { id: "mcrepes", name: "M'Crepes", line: "Stok bahan yang menghitung sendiri kapan harus belanja.", role: "Skripsi S1", tags: ["Laravel", "MySQL", "EOQ & ROP", "Chart.js"] },
@@ -79,9 +93,26 @@ const track = [
     <meta name="description" content="Surya Asael, S.Kom. Software engineer di Gresik dan Surabaya." />
     <meta name="author" content="Surya Asael" />
     <meta name="theme-color" content="#2f7089" />
+    <link rel="canonical" href={home} />
+    {
+      posters.map(([file, media]) => (
+        <link rel="preload" as="image" type="image/webp" href={`${img}${file}.webp`} media={media} fetchpriority="high" />
+      ))
+    }
+    <link rel="preload" as="font" type="font/woff2" href={unbounded} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={onest} crossorigin />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content={home} />
+    <meta property="og:site_name" content="Surya Asael" />
+    <meta property="og:locale" content="id_ID" />
+    <meta property="og:description" content="Portofolio software engineer di Gresik dan Surabaya. Jelajahi proyeknya sebagai kota mini 3D." />
     <meta property="og:title" content="Surya Asael, S.Kom | Software Engineer" />
-    <meta property="og:image" content="/images/surya-hero-user-2x.png" />
+    <meta property="og:image" content={card} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kota mini 3D di atas laut dengan tulisan Surya Asael, S.Kom, Software Engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
   </head>
   <body>
     <svg class="sprite" aria-hidden="true">
@@ -100,6 +131,7 @@ const track = [
         ))
       }
     </svg>
+    <div class="poster" id="poster"></div>
     <canvas id="town" aria-hidden="true"></canvas>
     <div class="tag" id="tag" aria-hidden="true"></div>
 
@@ -240,5 +272,7 @@ const track = [
     <script>
       import "../scripts/town/page.js";
     </script>
+    <!-- Dimuat dari HTML supaya terunduh sejak awal; dijalankan oleh page.js -->
+    <script src="../scripts/town/main.js"></script>
   </body>
 </html>

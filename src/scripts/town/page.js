@@ -40,6 +40,8 @@ import("./main.js")
 
 // Teks memudar di antara dua pulau supaya tidak menimpa dunia 3D
 function fade() {
+  // Gambar pembuka hanya untuk section pertama
+  root.classList.toggle("away", scrollY / stops[1].offsetTop > 0.4);
   if (root.classList.contains("flat")) return stops.forEach((s) => (s.style.opacity = ""));
   // Tinggi section, bukan innerHeight: di HP innerHeight berubah saat bilah alamat menyusut
   const at = Math.min(stops.length - 1, scrollY / stops[1].offsetTop);

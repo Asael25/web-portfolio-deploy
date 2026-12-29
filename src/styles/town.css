@@ -31,6 +31,34 @@ body {
   overflow-x: clip;
 }
 
+/* Gambar kota tampil seketika; kanvas 3D menggantikannya begitu siap */
+.poster {
+  position: fixed;
+  inset: 0;
+  height: 100lvh;
+  z-index: -2;
+  background: url("/images/town/kota.webp") center / cover;
+  transition: opacity 0.4s;
+}
+@media (max-aspect-ratio: 95/100) {
+  .poster {
+    background-image: url("/images/town/kota-tablet.webp");
+  }
+}
+@media (max-aspect-ratio: 60/100) {
+  .poster {
+    background-image: url("/images/town/kota-hp.webp");
+  }
+}
+@media (min-aspect-ratio: 195.01/100) {
+  .poster {
+    background-image: url("/images/town/kota-lebar.webp");
+  }
+}
+.away .poster {
+  opacity: 0;
+}
+
 #town {
   position: fixed;
   inset: 0;
@@ -38,7 +66,7 @@ body {
   height: 100lvh;
   z-index: -1;
   opacity: 0;
-  transition: opacity 0.6s;
+  transition: opacity 0.9s;
 }
 .ready #town {
   opacity: 1;

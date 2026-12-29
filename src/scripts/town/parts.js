@@ -78,6 +78,7 @@ export const U = {
   uNight: { value: 0 },
   uDetail: { value: 1 },
   uNoise: { value: noiseTex },
+  uEnv: { value: 0.5 },
 };
 
 function patch(mat, lamps, solid) {
@@ -90,13 +91,21 @@ function patch(mat, lamps, solid) {
       .replace(
         "#include <common>",
         `#include <common>\n ${solid ? "varying float vK;" : ""} varying vec3 vWp; varying vec3 vOp;
-         uniform float uTime,uNight,uDetail; uniform vec3 uLamps[3]; ${NOISE}`,
+         uniform float uTime,uNight,uDetail,uEnv; uniform vec3 uLamps[3]; ${NOISE}
+         // Langit buatan: abu tanah, cakrawala hangat, biru di atas, plus panel matahari
+         vec3 envSky(vec3 d,float blur){
+           vec3 c=d.y<0. ? mix(vec3(.888,.672,.423),vec3(.046,.042,.033),min(1.,-d.y*mix(5.,1.2,blur))) : mix(vec3(.888,.672,.423),vec3(.159,.347,.578),min(1.,d.y*1.6));
+           return c+vec3(14.,11.,8.)*exp((dot(d,normalize(vec3(-6.,4.5,4.)))-1.)*mix(60.,2.,blur))*mix(1.,.05,blur); }`,
       )
       .replace("#include <clipping_planes_fragment>", "float gH=0.;")
       .replace(
         "#include <lights_fragment_end>",
         `#include <lights_fragment_end>
          float cs=mix(cloudShade(vWp.xz,uTime),1.,uNight*.7);
+         { vec3 wn=inverseTransformDirection(normal,viewMatrix); vec3 wr=inverseTransformDirection(reflect(-geometryViewDir,normal),viewMatrix);
+           float ro=material.roughness; vec3 F=EnvironmentBRDF(normal,geometryViewDir,material.specularColor,material.specularF90,ro);
+           reflectedLight.indirectDiffuse+=envSky(wn,1.)*uEnv*material.diffuseContribution*(1.-F);
+           reflectedLight.indirectSpecular+=envSky(normalize(mix(wr,wn,ro*ro)),ro)*uEnv*F; }
          reflectedLight.directDiffuse*=cs; reflectedLight.directSpecular*=cs;`,
       );
     if (!solid) return;

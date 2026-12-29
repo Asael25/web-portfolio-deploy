@@ -67,29 +67,6 @@ export async function startTown(canvas, { onNight, onHover, onPick }) {
   camera.layers.enable(1);
   const cinema = createCinema(renderer, scene, camera);
 
-  // Langit buatan untuk pantulan pada kaca, cat, dan logam
-  {
-    const sky = new THREE.Scene();
-    const g = new THREE.SphereGeometry(10, 32, 16);
-    const c = [];
-    const y = g.attributes.position;
-    const [lo, mid, hi] = ["#3d3a33", "#f2d6ae", "#6f9fc8"].map((x) => new THREE.Color(x));
-    const x = new THREE.Color();
-    for (let i = 0; i < y.count; i++) {
-      const k = y.getY(i) / 10;
-      x.copy(mid).lerp(k < 0 ? lo : hi, Math.min(1, Math.abs(k) * (k < 0 ? 5 : 1.6)));
-      c.push(x.r, x.g, x.b);
-    }
-    g.setAttribute("color", new THREE.Float32BufferAttribute(c, 3));
-    sky.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide })));
-    const panel = new THREE.Mesh(new THREE.SphereGeometry(1.4), new THREE.MeshBasicMaterial({ color: new THREE.Color(14, 11, 8) }));
-    panel.position.set(-6, 4.5, 4);
-    sky.add(panel);
-    const pm = new THREE.PMREMGenerator(renderer);
-    scene.environment = pm.fromScene(sky, 0.03).texture;
-    pm.dispose();
-  }
-
   /* Batu pijakan + rute lompatan */
   const stand = islands.map((i) => i.pos.clone().add(new THREE.Vector3(1.25, GROUND, 1.75)));
   const stones = [];
@@ -219,7 +196,8 @@ export async function startTown(canvas, { onNight, onHover, onPick }) {
   const mood = (key, a, b, t) => cA.copy(a[key]).lerp(b[key], t);
   const lift = islands.map(() => 0);
   let t = 0;
-  let intro = still ? 9 : 0;
+  let intro = 9; // gambar pembuka sudah menampilkan kota utuh
+  let age = 0;
   const gl = renderer.getContext();
   const fences = [];
   await cinema.compile();
@@ -230,7 +208,7 @@ export async function startTown(canvas, { onNight, onHover, onPick }) {
   let frame = 0;
   const times = [];
   function tune(ms, calm) {
-    if (still || ms > 1500 || intro < 2.2) return;
+    if (still || ms > 1500 || age < 2.2) return;
     times.push(ms);
     const sum = times.reduce((x, y) => x + y);
     if (times.length < 30 && sum < 700) return;
@@ -253,12 +231,12 @@ export async function startTown(canvas, { onNight, onHover, onPick }) {
   function draw(now) {
     const raw = now - last;
     // Jendela tidak dipakai: adegan dijeda sampai digulir, disentuh, atau aktif lagi
-    if (!document.hasFocus() && !dirty && Math.abs(goal - p) < 0.001 && intro > 4 && now - moved > 1500) return;
+    if (!document.hasFocus() && !dirty && Math.abs(goal - p) < 0.001 && age > 4 && now - moved > 1500) return;
     // Paling banyak dua gambar mengantre di GPU: gerak rata tanpa tersendat
     while (fences.length && gl.clientWaitSync(fences[0], 0, 0) !== gl.TIMEOUT_EXPIRED) gl.deleteSync(fences.shift());
     if (fences.length > 1) return;
     // Saat diam 30 gambar per detik sudah halus; saat bergerak secepat layar
-    const calm = Math.abs(goal - p) < 0.001 && now - moved > 400 && intro > 4;
+    const calm = Math.abs(goal - p) < 0.001 && now - moved > 400 && age > 4;
     if (calm && raw < 30) return;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
@@ -267,6 +245,7 @@ export async function startTown(canvas, { onNight, onHover, onPick }) {
     dirty = false;
     if (!still) t += dt;
     intro += Math.min(0.2, raw / 1000);
+    age += Math.min(0.2, raw / 1000);
     p = still ? goal : p + (goal - p) * (1 - Math.exp(-dt * 7));
     if (Math.abs(goal - p) < 0.0004) p = goal;
 
@@ -296,7 +275,7 @@ export async function startTown(canvas, { onNight, onHover, onPick }) {
     haloMat.opacity = Math.max(0, ctx.night - 0.3) * 0.16;
     U.uNight.value = ctx.night;
     U.uTime.value = t;
-    scene.environmentIntensity = mix(0.5, 0.1, ctx.night);
+    U.uEnv.value = mix(0.5, 0.1, ctx.night);
     rim.color.copy(hemi.color);
     rim.intensity = mix(1.1, 0.7, ctx.night);
     seaU.uSun.value.copy(sun.color).multiplyScalar(sun.intensity);
